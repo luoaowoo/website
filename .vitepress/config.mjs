@@ -173,24 +173,24 @@ export default withPwa(
         background_color: "#efefef",
         icons: [
           {
-            src: "https://vip.123pan.cn/1835897147/yk6baz03t0l000dck95hfy49sf2sx4jmDIYwAIY2AwexAvxPAdr2.jpg",
+            src: "/images/logo/favicon-32x32.png",
             sizes: "32x32",
-            type: "image/jpeg",
+            type: "image/png",
           },
           {
-            src: "https://vip.123pan.cn/1835897147/yk6baz03t0l000dck95hfy49sf2sx4jmDIYwAIY2AwexAvxPAdr2.jpg",
+            src: "/images/logo/favicon-96x96.png",
             sizes: "96x96",
-            type: "image/jpeg",
+            type: "image/png",
           },
           {
-            src: "https://vip.123pan.cn/1835897147/yk6baz03t0l000dck95hfy49sf2sx4jmDIYwAIY2AwexAvxPAdr2.jpg",
+            src: "/images/logo/favicon-256x256.png",
             sizes: "256x256",
-            type: "image/jpeg",
+            type: "image/png",
           },
           {
-            src: "https://vip.123pan.cn/1835897147/yk6baz03t0l000dck95hfy49sf2sx4jmDIYwAIY2AwexAvxPAdr2.jpg",
+            src: "/images/logo/favicon-512x512.png",
             sizes: "512x512",
-            type: "image/jpeg",
+            type: "image/png",
           },
         ],
       },

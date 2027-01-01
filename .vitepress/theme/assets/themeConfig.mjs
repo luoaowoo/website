@@ -31,16 +31,8 @@ export const themeConfig = {
     // 头部
     // https://vitepress.dev/zh/reference/site-config#head
     header: [
-      // Onion-Location
-      [
-        "meta",
-        {
-          "http-equiv": "Onion-Location",
-          content: "chiyubknkdlzx4mjmiuu64sqaez2rxj3ae2weypybpkxpodpx3etsiqd.onion",
-        },
-      ],
       // favicon
-      ["link", { rel: "icon", href: "/images/logo/这是我的头像.jpg" }],
+      ["link", { rel: "icon", href: "/images/logo/favicon-32x32.png" }],
       // RSS
       [
         "link",
@@ -74,7 +66,7 @@ export const themeConfig = {
         {
           crossorigin: "anonymous",
           rel: "stylesheet",
-          href: "https://cdn.jsdmirror.com/gh/CYYYY5/chiyupic@main/fonts/vivosans.css",
+          href: "https://cdn.jsdelivr.net/npm/@luzixu/vivo-sans@0.1.2/index.css",
         },
       ],
       // HarmonyOS font
@@ -92,7 +84,7 @@ export const themeConfig = {
         {
           crossorigin: "anonymous",
           rel: "stylesheet",
-          href: "https://cdn.jsdmirror.com/gh/CYYYY5/chiyupic@main/fonts/xiaolai.css",
+          href: "https://cdn.jsdelivr.net/npm/@fontsource/xiaolai-mono@5/index.css",
         },
       ],
       // Lexend font
@@ -101,7 +93,31 @@ export const themeConfig = {
         {
           crossorigin: "anonymous",
           rel: "stylesheet",
-          href: "https://cdn.jsdmirror.com/gh/CYYYY5/chiyupic@main/fonts/Lexend.css",
+          href: "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/index.css",
+        },
+      ],
+      [
+        "link",
+        {
+          crossorigin: "anonymous",
+          rel: "stylesheet",
+          href: "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/500.css",
+        },
+      ],
+      [
+        "link",
+        {
+          crossorigin: "anonymous",
+          rel: "stylesheet",
+          href: "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/600.css",
+        },
+      ],
+      [
+        "link",
+        {
+          crossorigin: "anonymous",
+          rel: "stylesheet",
+          href: "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/700.css",
         },
       ],
       // iconfont
@@ -179,16 +195,6 @@ export const themeConfig = {
           name: "主站",
           url: "/",
         },
-        // {
-        //   icon: "/images/logo/other/hot.png",
-        //   name: "热榜",
-        //   url: "https://hot.chiyu.it",
-        // },
-        // {
-        //   icon: "/images/logo/other/nav.png",
-        //   name: "Nav",
-        //   url: "https://nav.chiyu.it",
-        // },
       ],
     },
     {
@@ -199,23 +205,8 @@ export const themeConfig = {
           name: "检测",
           url: "https://status.luoaowoo.cn/",
         },
-        // {
-        //   icon: "/images/logo/logo.webp",
-        //   name: "镜像站",
-        //   url: "https://backup.chiyu.it",
-        // },
       ],
     },
-    //  {
-    //   name: "项目",
-    //   list: [
-    //     {
-    //       icon: "/images/logo/logo.webp",
-    //       name: "占位符",
-    //       url: "#",
-    //     },
-    //   ],
-    // },
   ],
   // 封面配置
   cover: {
