@@ -22,8 +22,6 @@ card: true
 > - **网站slogan推荐** <br>
 流浪地球语录
 
-> - **测试池鱼图床**<br>
-
 > - **使用VitePress+Curve主题搭建Blog**<br>
 
 > - ~~Curve微调教程~~<br>
