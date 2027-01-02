@@ -43,6 +43,10 @@
           <i class="iconfont icon-fire" />
           <span id="twikoo_visitors" class="artalk-pv-count">-</span>
         </span>
+        <span class="word meta">
+          <i class="iconfont icon-article" />
+          {{ postMetaData.words || 0 }} 字
+        </span>
         <!-- 评论数 -->
         <!-- <span class="chat meta hover" @click="commentRef?.scrollToComments">
           <i class="iconfont icon-chat" />
