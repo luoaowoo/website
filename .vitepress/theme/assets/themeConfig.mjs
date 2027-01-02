@@ -31,6 +31,42 @@ export const themeConfig = {
     // 头部
     // https://vitepress.dev/zh/reference/site-config#head
     header: [
+      // 在首屏绘制前按站点保存的明暗设置初始化 html，避免先深色再切浅色
+      [
+        "script",
+        {},
+        `(() => {
+          try {
+            const raw = localStorage.getItem("siteData");
+            const themeType = raw ? JSON.parse(raw).themeType : "auto";
+            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const dark = themeType === "auto" ? prefersDark : themeType === "dark";
+            document.documentElement.classList.toggle("dark", dark);
+            document.documentElement.classList.toggle("light", !dark);
+          } catch {}
+        })();`,
+      ],
+      // 首屏绘制前同步根字号，避免挂载后文字尺寸跳变
+      [
+        "script",
+        {},
+        `(() => {
+          try {
+            const raw = localStorage.getItem("siteData");
+            const saved = raw ? JSON.parse(raw) : {};
+            const root = document.documentElement;
+            root.classList.remove("vsans", "hmos");
+            root.classList.toggle("xlfont", saved.fontFamily === "xlfont");
+
+            const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const savedSize = Number(saved.fontSize);
+            const size = Number.isFinite(savedSize) && savedSize > 0
+              ? savedSize
+              : (isMobile ? 16 : 17);
+            root.style.fontSize = size + "px";
+          } catch {}
+        })();`,
+      ],
       // 提前标记 JS 可用，便于 no-js 场景做纯 CSS 降级
       ["script", {}, "document.documentElement.classList.add('js-enabled');"],
       // favicon
@@ -60,6 +96,23 @@ export const themeConfig = {
           crossorigin: "",
           rel: "preconnect",
           href: "https://cdn.jsdmirror.com",
+        },
+      ],
+      [
+        "link",
+        {
+          crossorigin: "",
+          rel: "preconnect",
+          href: "https://cdn.jsdelivr.net",
+        },
+      ],
+      // Lexend 本地样式；中文由浏览器系统字体回退
+      [
+        "link",
+        {
+          id: "curve-font-lexend-0",
+          rel: "stylesheet",
+          href: "/fonts/lexend.css",
         },
       ],
       // iconfont

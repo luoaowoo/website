@@ -32,7 +32,8 @@ export default withPwa(
     // 最后更新时间戳
     lastUpdated: true,
     // 主题
-    appearance: "dark",
+    // 主题明暗由站点自己的 Pinia 设置（siteData.themeType）管理
+    appearance: false,
     // Head
     head: [
       ...themeConfig.inject.header,

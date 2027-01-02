@@ -19,16 +19,10 @@
           <span class="set-label">全站字体</span>
           <div class="set-options">
             <span
-              :class="['options', { choose: fontFamily === 'vsans' }]"
-              @click="fontFamily = 'vsans'"
+              :class="['options', { choose: fontFamily === 'lexend' }]"
+              @click="fontFamily = 'lexend'"
             >
-              vivo Sans
-            </span>
-            <span
-              :class="['options', { choose: fontFamily === 'hmos' }]"
-              @click="fontFamily = 'hmos'"
-            >
-              HarmonyOS Sans
+              Lexend（默认）
             </span>
             <span
               :class="['options', { choose: fontFamily === 'xlfont' }]"

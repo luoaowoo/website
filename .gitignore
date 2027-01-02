@@ -33,3 +33,6 @@ themeConfig.mjs
 *.sw?
 
 .vercel
+
+# 自动裁剪生成的本地字体子集
+public/fonts/xiaolai/*.woff2

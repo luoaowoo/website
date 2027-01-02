@@ -1,20 +1,11 @@
 const FONT_STYLESHEET_MAP = {
-  lexend: [
-    "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/index.css",
-    "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/500.css",
-    "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/600.css",
-    "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/700.css",
-  ],
-  vsans: ["https://cdn.jsdelivr.net/npm/@luzixu/vivo-sans@0.1.2/index.css"],
-  hmos: ["https://s1.hdslb.com/bfs/static/jinkela/long/font/regular.css"],
-  xlfont: ["https://cdn.jsdelivr.net/npm/@fontsource/xiaolai-mono@5/index.css"],
+  lexend: ["/fonts/lexend.css"],
+  xlfont: ["/fonts/xiaolai.css"],
   firaCode: ["https://use.sevencdn.com/css2?family=Fira+Code:wght@300..700&display=swap"],
 };
 
 const FONT_FAMILY_MAP = {
   lexend: "Lexend",
-  vsans: "vivo Sans",
-  hmos: "HarmonyOS_Regular",
   xlfont: "Xiaolai Mono",
   firaCode: "Fira Code",
 };
@@ -53,7 +44,6 @@ const appendStylesheet = (key, index) => {
     link.id = styleId;
     link.rel = "stylesheet";
     link.href = href;
-    link.crossOrigin = "anonymous";
     link.onload = () => {
       loadingTasks.delete(styleId);
       resolve(true);
