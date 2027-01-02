@@ -67,6 +67,8 @@ const autoSwitchActive = ref(false);
 
 // 是否已经手动点击过一次，停止自动并锁定手动模式
 const disableAuto = ref(false);
+// 关闭一言自动轮播：避免副标题文字周期性淡出淡入，保留点击手动切换
+const AUTO_SWITCH_ENABLED = false;
 
 // 默认标语
 const defaultSlogan = theme.value.siteMeta.description;
@@ -115,7 +117,7 @@ async function autoToggleHitokoto() {
 
 // 启动首次延迟 + 后续自动轮询
 function startHitokotoCycle() {
-  if (disableAuto.value) return;
+  if (!AUTO_SWITCH_ENABLED || disableAuto.value) return;
   hitokotoInitialTimeout.value = setTimeout(async () => {
     await fetchAndShowHitokoto();
     autoSwitchInterval.value = setInterval(autoToggleHitokoto, 7000);

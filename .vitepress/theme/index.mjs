@@ -31,10 +31,17 @@ const Theme = {
     // 插件
     enhanceAppWithTabs(app);
     // 路由守卫
+    // 首次路由由 initialLoading 控制遮罩和淡出，后续站内跳转再走淡入遮罩流程。
+    let isInitialRoute = true;
     router.onBeforeRouteChange = (to) => {
-      routeChange("before", to);
+      if (isInitialRoute) return;
+      return routeChange("before", to);
     };
     router.onAfterRouteChanged = (to) => {
+      if (isInitialRoute) {
+        isInitialRoute = false;
+        return;
+      }
       routeChange("after", to);
     };
   },

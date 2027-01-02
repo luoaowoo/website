@@ -18,10 +18,11 @@
   "scripts": {
     "format": "prettier --write .",
     "lint": "eslint . --ext .js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts,.vue --fix",
-    "dev": "vitepress dev --host",
-    "build": "vitepress build",
-    "preview": "vitepress preview",
-    "deploy:vercel": "vercel deploy"
+    "dev": "node scripts/subset-fonts.mjs && vitepress dev --host",
+    "build": "node scripts/subset-fonts.mjs && vitepress build",
+    "preview": "node scripts/subset-fonts.mjs && vitepress preview",
+    "deploy:vercel": "vercel deploy",
+    "font:subset": "node scripts/subset-fonts.mjs"
   },
   "devDependencies": {
     "@vercel/node": "^5.10.2",
@@ -41,6 +42,7 @@
     "prettier": "^3.10.3",
     "rolldown": "^1.6.0",
     "sass": "^1.109.0",
+    "subset-font": "^2.10.0",
     "terser": "^5.51.4",
     "typescript": "^5.9.3",
     "unplugin-auto-import": "^0.18.6",

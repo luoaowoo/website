@@ -8,7 +8,7 @@
   <!-- 导航栏 -->
   <Nav />
   <!-- 主内容 -->
-  <main :class="['mian-layout', { loading: loadingStatus, 'is-post': isPostPage }]">
+  <main :class="['mian-layout', { 'is-post': isPostPage }]">
     <!-- 404 -->
     <NotFound v-if="page.isNotFound" />
     <!-- 首页 -->
@@ -60,9 +60,11 @@ initializeCursor();
 const route = useRoute();
 const store = mainStore();
 const { frontmatter, page, theme } = useData();
-const { loadingStatus, footerIsShow, themeValue, themeType, backgroundType, fontFamily, fontSize } =
+const { footerIsShow, themeValue, themeType, backgroundType, fontFamily, fontSize } =
   storeToRefs(store);
-let fontSwitchTaskId = 0;
+if (!["lexend", "xlfont"].includes(store.fontFamily)) {
+  store.fontFamily = "lexend";
+}
 
   onMounted(() => {
   // 自定义鼠标
@@ -141,17 +143,12 @@ const changeSiteThemeType = () => {
 };
 
 // 切换系统字体样式
-const changeSiteFont = async () => {
+const changeSiteFont = () => {
   try {
-    const currentTaskId = ++fontSwitchTaskId;
     const htmlElement = document.documentElement;
     htmlElement.style.fontSize = fontSize.value + "px";
-    await ensureGlobalFontsLoaded(fontFamily.value);
-
-    if (currentTaskId !== fontSwitchTaskId) return;
-
-    htmlElement.classList.remove("vsans", "hmos", "xlfont");
-    htmlElement.classList.add(fontFamily.value);
+    htmlElement.classList.toggle("xlfont", fontFamily.value === "xlfont");
+    ensureGlobalFontsLoaded(fontFamily.value);
   } catch (error) {
     console.error("切换系统字体样式失败", error);
   }
@@ -167,7 +164,7 @@ watch(
   () => changeSiteFont(),
 );
 
-onMounted(() => {
+onMounted(async () => {
   console.log(frontmatter.value, page.value, theme.value);
   // 全站置灰
   specialDayGray();
@@ -183,6 +180,8 @@ onMounted(() => {
   window.addEventListener("copy", copyTip);
   // 监听系统颜色
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", changeSiteThemeType);
+  await nextTick();
+  store.initialLoading = false;
 });
 
 onBeforeUnmount(() => {
@@ -201,9 +200,6 @@ onBeforeUnmount(() => {
   animation: show 0.5s forwards;
   animation-duration: 0.5s;
   display: block;
-  &.loading {
-    display: none;
-  }
   @media (max-width: 768px) {
     padding: 1rem 1.5rem;
     &.is-post {

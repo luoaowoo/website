@@ -13,7 +13,9 @@ export const mainStore = defineStore("main", {
       // banner
       bannerType: "half",
       // 加载状态
-      loadingStatus: true,
+      // 刷新和初次加载显示遮罩，由 App 初始化完成后关闭。
+      initialLoading: true,
+      loadingStatus: false,
       // 滚动高度
       scrollData: {
         height: 0,
@@ -43,7 +45,7 @@ export const mainStore = defineStore("main", {
       // 背景模糊
       backgroundBlur: false,
       // 全站字体
-      fontFamily: "vsans",
+      fontFamily: "lexend",
       // 全站字体大小
       fontSize: isMobile ? 16 : 17,
       // 信息显示位置
@@ -55,7 +57,9 @@ export const mainStore = defineStore("main", {
       backgroundUrl: "https://api.miaomc.cn/image/get",
     };
   },
-  getters: {},
+  getters: {
+    isLoading: (state) => state.initialLoading || state.loadingStatus,
+  },
   actions: {
     // 切换应用状态
     changeShowStatus(value, blur = true) {

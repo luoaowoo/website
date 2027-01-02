@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "Xiaolai Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./xiaolai/xiaolai-mono.woff2") format("woff2");
+}
