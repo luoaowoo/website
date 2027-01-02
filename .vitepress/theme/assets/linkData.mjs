@@ -28,15 +28,15 @@ const linkData = [
       },
       {
         name: "小原blog",
-        avatar: "https://blog.meowhead.cn/assets/images/favicon.ico",
-        url: "https://blog.meowhead.cn/",
+        avatar: "https://66882233.xyz/assets/images/favicon.ico",
+        url: "https://66882233.xyz/",
         desc: "小原技术blog3.2"
       },
       {
         name: "Ventus Uta",
         avatar: "https://avatars.githubusercontent.com/u/135337676?v=4",
         url: "https://ventusuta.com/",
-        dosc: "8点、Classroom见"
+        desc: "8点、Classroom见"
       },
     ],
   },
