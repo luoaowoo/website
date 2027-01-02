@@ -1,7 +1,7 @@
 <template>
   <!-- 配置了状态页 URL：点击跳转 -->
   <a
-    v-if="statusPageUrl"
+    v-if="visible && statusPageUrl"
     class="system-status"
     :class="statusClass"
     :href="statusPageUrl"
@@ -28,7 +28,7 @@
 
   <!-- 未配置状态页 URL：点击刷新 -->
   <div
-    v-else
+    v-else-if="visible"
     class="system-status"
     :class="statusClass"
     title="点击刷新状态"
@@ -119,6 +119,12 @@ const status = computed(() => {
 });
 
 const label = computed(() => data.value?.label || "Unknown");
+
+// 仅在拿到有效监控状态时显示，API 异常 / 无监控项 / 未知状态一律隐藏
+const KNOWN_STATUSES = ["operational", "degraded", "partial", "major", "maintenance"];
+const visible = computed(
+  () => !loading.value && !error.value && KNOWN_STATUSES.includes(status.value),
+);
 
 // 动态样式类
 const statusClass = computed(() => {

@@ -117,7 +117,8 @@ const toPost = (path) => {
     animation: fade-up 0.6s 0.4s backwards;
     cursor: pointer;
     overflow: hidden;
-    height: 200px;
+    height: auto;
+    min-height: 200px;
     
     .post-cover {
       flex: 0 0 35%;
