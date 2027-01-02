@@ -22,8 +22,8 @@
     </template>
   </main>
   <!-- 页脚 -->
-  <FooterLink v-show="!loadingStatus" :showBar="isPostPage && !page.isNotFound" />
-  <Footer v-show="!loadingStatus" />
+  <FooterLink :showBar="isPostPage && !page.isNotFound" />
+  <Footer />
   <!-- 悬浮菜单 -->
   <Teleport to="body">
     <!-- 左侧菜单 -->

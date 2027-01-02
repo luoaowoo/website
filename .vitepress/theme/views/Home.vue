@@ -11,9 +11,8 @@
         <!-- 分页 -->
         <Pagination
           :total="allListTotal"
-          :page="Number(page)"
+          :page="currentPage"
           :limit="postSize"
-          :useParams="showCategories || showTags ? true : false"
           :routePath="
             showCategories
               ? `/pages/categories/${showCategories}`
@@ -32,6 +31,7 @@
 <script setup>
 import { mainStore } from "@/store";
 
+const route = useRoute();
 const { theme } = useData();
 const store = mainStore();
 const props = defineProps({
@@ -58,7 +58,10 @@ const props = defineProps({
 });
 
 // 每页文章数
-const postSize = theme.value.postSize;
+const postSize = Math.max(1, Number(theme.value.postSize) || 1);
+
+// 当前页数；旧分类/标签 ?page= 链接仍可由客户端读取。
+const currentPage = ref(props.page || 1);
 
 // 列表总数量
 const allListTotal = computed(() => {
@@ -71,22 +74,36 @@ const allListTotal = computed(() => {
   return data ? data.length : 0;
 });
 
+// 列表总页数（与 Pagination.vue 的 totalPages 口径一致）
+const totalPages = computed(() => Math.max(Math.ceil(allListTotal.value / postSize), 1));
+
+// 把页数钳制到合法范围：下界回落 1，上界钳到最后一页。
+const clampPage = (page) => {
+  if (!Number.isInteger(page) || page < 1) return 1;
+  if (allListTotal.value === 0) return page;
+  return Math.min(page, totalPages.value);
+};
+
 // 获得当前页数
 const getCurrentPage = () => {
   if (props.showCategories || props.showTags) {
-    if (typeof window === "undefined") return 0;
-    const params = new URLSearchParams(window.location.search);
-    const page = params.get("page");
-    if (!page) return 0;
-    const currentPage = Number(page);
-    return currentPage ? currentPage - 1 : 0;
+    if (typeof window === "undefined") return clampPage(props.page || 1);
+    const routePath = route.path;
+    const search = routePath.includes("?") ? routePath.split("?")[1] : window.location.search;
+    const params = new URLSearchParams(search);
+    if (params.has("page")) return clampPage(Number(params.get("page")));
   }
-  return props.page ? props.page - 1 : 0;
+  return clampPage(props.page || 1);
+};
+
+// 更新当前页数
+const updateCurrentPage = () => {
+  currentPage.value = getCurrentPage();
 };
 
 // 根据页数计算列表数据
 const postData = computed(() => {
-  const page = getCurrentPage();
+  const page = currentPage.value - 1;
   console.log("当前页数：", page);
   let data = null;
   // 分类数据
@@ -121,11 +138,34 @@ const restoreScrollY = (val) => {
   });
 };
 
+onMounted(() => {
+  updateCurrentPage();
+  window.addEventListener("popstate", updateCurrentPage);
+  window.addEventListener("pagination-change", updateCurrentPage);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("popstate", updateCurrentPage);
+  window.removeEventListener("pagination-change", updateCurrentPage);
+});
+
 // 监听加载结束
 watch(
   () => store.loadingStatus,
   (val) => restoreScrollY(val),
 );
+
+watch(
+  () => route.path,
+  () => updateCurrentPage(),
+);
+
+watch(
+  () => props.page,
+  () => updateCurrentPage(),
+);
+
+watch(totalPages, () => updateCurrentPage());
 </script>
 
 <style lang="scss" scoped>

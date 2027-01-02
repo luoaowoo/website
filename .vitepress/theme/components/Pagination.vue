@@ -1,28 +1,25 @@
 <!-- 分页 -->
 <template>
   <div v-if="total > 0" class="pagination">
-    <div
+    <a
       v-if="currentPage > 1"
       class="page-item prev"
-      @click="
-        jumpPage(
-          currentPage === 2 ? `${routePath}` : `${routePath}/page/${currentPage - 1}`,
-          currentPage === 2 ? 1 : currentPage - 1,
-        )
-      "
+      :href="pageHref(currentPage - 1)"
     >
       <i class="iconfont icon-page-right" />
       <span class="page-text">上页</span>
-    </div>
+    </a>
     <div class="page-number">
-      <div
+      <component
         v-for="(item, index) in pageNumber"
         :key="index"
+        :is="item === '...' ? 'span' : 'a'"
         :class="[item === '...' ? 'point' : 'page-item', { choose: item === currentPage }]"
-        @click="item !== '...' && jumpPage(item === 1 ? `${routePath}` : `${routePath}/page/${item}`, item)"
+        :href="item === '...' ? undefined : pageHref(item)"
+        :aria-current="item === currentPage ? 'page' : undefined"
       >
         <span class="page-num">{{ item }}</span>
-      </div>
+      </component>
       <!-- 快速跳转 -->
       <div :class="['fast-jump', { focus: inputFocus }]" title="快速跳转">
         <input
@@ -37,14 +34,14 @@
         <i :class="['iconfont icon-arrow-right', { click: jumpInput }]" @click.stop="fastJump" />
       </div>
     </div>
-    <div
+    <a
       v-if="currentPage * limit < total"
       class="page-item next"
-      @click="jumpPage(`${routePath}/page/${currentPage + 1}`, currentPage + 1)"
+      :href="pageHref(currentPage + 1)"
     >
       <span class="page-text">下页</span>
       <i class="iconfont icon-page-right" />
-    </div>
+    </a>
   </div>
 </template>
 
@@ -73,11 +70,6 @@ const props = defineProps({
     type: String,
     default: "",
   },
-  // 使用参数
-  useParams: {
-    type: Boolean,
-    default: false,
-  },
 });
 
 // 快速跳转数据
@@ -95,7 +87,7 @@ const pageNumber = computed(() => {
   const total = totalPages.value;
   const wingSize = 2; // 当前页前后要显示的页码数
   let startPage = Math.max(current - wingSize, 2);
-  let endPage = Math.min(current + wingSize, total - 1);
+  const endPage = Math.min(current + wingSize, total - 1);
   // 总是显示第一页
   pages.push(1);
   // 当 startPage > 2 时，前面需要显示省略号
@@ -112,9 +104,6 @@ const pageNumber = computed(() => {
   // 当 endPage < totalPages-1 时，后面需要显示省略号
   if (endPage < total - 1) {
     pages.push("...");
-  } else {
-    // 如果 endPage 是 totalPages-1，不需要省略号，直接显示倒数第二页
-    if (endPage === total - 1) endPage = total - 1;
   }
   // 总是显示最后一页，除非只有一页
   if (total > 1) pages.push(total);
@@ -133,44 +122,42 @@ const validateInput = () => {
   }
 };
 
-// 跳转页面
-const jumpPage = (url, page) => {
-  // 使用参数跳转
-  if (props.useParams) {
-    if (page === 1) {
-      router.go(`${props.routePath}`);
-    } else {
-      router.go(`${props.routePath}?page=${page}`);
-    }
-  }
-  // 正常跳转
-  else {
-    router.go(url);
-  }
-};
+// 真实链接可供无 JavaScript 的浏览器直接打开静态分页页。
+const pageHref = (page) => (page === 1 ? props.routePath || "/" : `${props.routePath}/page/${page}`);
 
 // 快速跳转
 const fastJump = () => {
   inputFocus.value = false;
   if (!jumpInput.value) return false;
-  jumpPage(
-    jumpInput.value === 1 ? `${props.routePath}` : `${props.routePath}/page/${jumpInput.value}`,
-    jumpInput.value,
-  );
+  router.go(pageHref(jumpInput.value));
 };
 
-// 检查当前路径参数
+// 路由变化后同步页码；越界时钳到最后一页。
 const checkCurrentPage = () => {
-  const params = new URLSearchParams(window.location.search);
-  const page = params.get("page");
-  if (page && props.useParams) {
-    currentPage.value = Number(page);
+  const page = Number(props.page);
+  if (!Number.isInteger(page) || page < 1) {
+    currentPage.value = 1;
+    return;
   }
+  if (props.total <= 0) {
+    currentPage.value = page;
+    return;
+  }
+  const maxPage = Math.max(totalPages.value, 1);
+  currentPage.value = Math.min(page, maxPage);
 };
 
 onMounted(() => {
   checkCurrentPage();
 });
+
+watch(
+  () => props.page,
+  () => checkCurrentPage(),
+);
+
+// 回退加载文章索引后重算一次，避免页码越界。
+watch(totalPages, () => checkCurrentPage());
 </script>
 
 <style lang="scss" scoped>

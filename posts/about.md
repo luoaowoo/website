@@ -8,6 +8,10 @@ cover: " "
 description: "这里是本站第一条博客。讲述该站从哪里来，以及它以后要做什么。里面还会有好朋友们的话"
 top : "99"
 ---
+
+<script setup>
+import LinkCard from "@/components/Tags/LinkCard.vue";
+</script>
 ::: warning
 洛嗷呜的思维有些迟钝，可能本文的省略号比较多，敬请谅解
 :::
@@ -56,6 +60,13 @@ emm……域名是自己买的，一年几十块钱，我是洛嗷呜。
 >
 > eo挺好的 ，但不知道这博客能活多久 也不知道我们还能活多久 但也希望这个博客活下去 我们也能活下去
 
+<LinkCard
+  url="https://66882233.xyz/"
+  title="小原blog"
+  desc="小原技术blog3.2"
+  icon="https://66882233.xyz/assets/images/favicon.ico"
+/>
+
 ### `宁喧`的话
 
 ![宁喧的话](https://vip.123pan.cn/1835897147/ymjew503t0n000dck7o7xn0p1ryzvlfiDIYwAIY2AwexAvxPAdr2.jpg)
@@ -77,6 +88,13 @@ emm……域名是自己买的，一年几十块钱，我是洛嗷呜。
 ![王总的话](https://vip.123pan.cn/1835897147/yk6baz03t0l000dckaogxw69yp4e6xxhDIYwAIY2AwexAvxPAdr2.png)
 
 > 你总说想成为一名好老师，我一直都记得。我们虽渺小，却从不会被理想困住——希望你可以带着这份温柔与热忱，一步步靠近讲台，把见识与光慢慢讲给更多人听。这样认真又坚定的你，一定会成为照亮学生的好老师。
+
+<LinkCard
+  url="https://cn.jinao.wang"
+  title="Jinao的小窝"
+  desc="别把青春困在遗憾里，要永远自由和潇洒"
+  icon="https://open-bucket.jinao.wang/Space/Public/1781585801830.webp"
+/>
 
 ### `胡教练`的话
 

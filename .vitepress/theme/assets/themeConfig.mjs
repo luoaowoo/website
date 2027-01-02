@@ -31,6 +31,8 @@ export const themeConfig = {
     // 头部
     // https://vitepress.dev/zh/reference/site-config#head
     header: [
+      // 提前标记 JS 可用，便于 no-js 场景做纯 CSS 降级
+      ["script", {}, "document.documentElement.classList.add('js-enabled');"],
       // favicon
       ["link", { rel: "icon", href: "/images/logo/favicon-32x32.png" }],
       // RSS
