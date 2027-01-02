@@ -7,12 +7,27 @@
       <!-- 评论 -->
       <Comments v-if="frontmatter.comment" />
     </div>
-    <Aside v-if="frontmatter.aside" />
+    <Aside v-if="frontmatter.aside && isDesktopAsideVisible" />
   </div>
 </template>
 
 <script setup>
+import { ensureCodeFontLoaded } from "@/utils/fontLoader.mjs";
+import { useDesktopAside } from "@/utils/useDesktopAside.mjs";
+
 const { frontmatter } = useData();
+const { isDesktopAsideVisible } = useDesktopAside();
+
+const loadCodeFontIfNeeded = async () => {
+  await nextTick();
+  if (document.querySelector('.markdown-main-style div[class*="language-"]')) {
+    ensureCodeFontLoaded();
+  }
+};
+
+onMounted(() => {
+  loadCodeFontIfNeeded();
+});
 </script>
 
 <style lang="scss" scoped>

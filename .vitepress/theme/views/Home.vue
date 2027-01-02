@@ -23,16 +23,18 @@
         />
       </div>
       <!-- 侧边栏 -->
-      <Aside />
+      <Aside v-if="isDesktopAsideVisible" />
     </div>
   </div>
 </template>
 
 <script setup>
 import { mainStore } from "@/store";
+import { useDesktopAside } from "@/utils/useDesktopAside.mjs";
 
 const route = useRoute();
 const { theme } = useData();
+const { isDesktopAsideVisible } = useDesktopAside();
 const store = mainStore();
 const props = defineProps({
   // 显示首页头部

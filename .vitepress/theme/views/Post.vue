@@ -105,7 +105,7 @@
         <!-- 评论 -->
         <Comments ref="commentRef" />
       </article>
-      <Aside showToc />
+      <Aside v-if="isDesktopAsideVisible" showToc />
     </div>
   </div>
 </template>
@@ -114,9 +114,12 @@
 import { formatTimestamp } from "@/utils/helper";
 import { generateId } from "@/utils/commonTools";
 import initFancybox from "@/utils/initFancybox";
+import { ensureCodeFontLoaded } from "@/utils/fontLoader.mjs";
+import { useDesktopAside } from "@/utils/useDesktopAside.mjs";
 import PasswordProtect from "@/components/PasswordProtect.vue";
 
 const { page, theme, frontmatter } = useData();
+const { isDesktopAsideVisible } = useDesktopAside();
 
 // 评论元素
 const commentRef = ref(null);
@@ -189,7 +192,15 @@ const getTwikooVisitors = async () => {
   }
 };
 
+const loadCodeFontIfNeeded = async () => {
+  await nextTick();
+  if (document.querySelector('.markdown-main-style div[class*="language-"]')) {
+    ensureCodeFontLoaded();
+  }
+};
+
 onMounted(() => {
+  loadCodeFontIfNeeded();
   initFancybox(theme.value);
   // 检查是否已解锁
   if (hasPassword.value && checkUnlocked()) {

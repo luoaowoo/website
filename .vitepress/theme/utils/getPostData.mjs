@@ -2,6 +2,10 @@ import { generateId } from "./commonTools.mjs";
 import { globby } from "globby";
 import matter from "gray-matter";
 import fs from "fs-extra";
+import { toLocalDayTimestamp } from "./dateAnchor.mjs";
+import { normalizeList } from "./normalizeList.mjs";
+
+export { toLocalDayTimestamp };
 
 /**
  * 获取 posts 目录下所有 Markdown 文件的路径
@@ -80,15 +84,17 @@ export const getAllPosts = async () => {
           const expired = Math.floor(
             (new Date().getTime() - new Date(date).getTime()) / (1000 * 60 * 60 * 24),
           );
+          const toListOrUndefined = (value) =>
+            value === undefined || value === null || value === "" ? undefined : normalizeList(value);
           // 返回文章对象
           return {
             id: generateId(item),
             title: title || "未命名文章",
-            date: date ? new Date(date).getTime() : birthtimeMs,
+            date: date ? toLocalDayTimestamp(date) : birthtimeMs,
             lastModified: mtimeMs,
             expired,
-            tags,
-            categories,
+            tags: toListOrUndefined(tags),
+            categories: toListOrUndefined(categories),
             description,
             regularPath: `/${item.replace(".md", ".html")}`,
             top,
@@ -118,15 +124,8 @@ export const getAllType = (postData) => {
   const tagData = {};
   // 遍历数据
   postData.map((item) => {
-    // 检查是否有 tags 属性
-    if (!item.tags || item.tags.length === 0) return;
-    // 处理标签
-    if (typeof item.tags === "string") {
-      // 以逗号分隔
-      item.tags = item.tags.split(",");
-    }
     // 遍历文章的每个标签
-    item.tags.forEach((tag) => {
+    normalizeList(item.tags).forEach((tag) => {
       // 初始化标签的统计信息，如果不存在
       if (!tagData[tag]) {
         tagData[tag] = {
@@ -152,14 +151,8 @@ export const getAllCategories = (postData) => {
   const catData = {};
   // 遍历数据
   postData.map((item) => {
-    if (!item.categories || item.categories.length === 0) return;
-    // 处理标签
-    if (typeof item.categories === "string") {
-      // 以逗号分隔
-      item.categories = item.categories.split(",");
-    }
-    // 遍历文章的每个标签
-    item.categories.forEach((tag) => {
+    // 遍历分类
+    normalizeList(item.categories).forEach((tag) => {
       // 初始化标签的统计信息，如果不存在
       if (!catData[tag]) {
         catData[tag] = {

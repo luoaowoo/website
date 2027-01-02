@@ -62,66 +62,6 @@ export const themeConfig = {
           href: "https://cdn.jsdmirror.com",
         },
       ],
-      // vivo sans
-      [
-        "link",
-        {
-          crossorigin: "anonymous",
-          rel: "stylesheet",
-          href: "https://cdn.jsdelivr.net/npm/@luzixu/vivo-sans@0.1.2/index.css",
-        },
-      ],
-      // HarmonyOS font
-      [
-        "link",
-        {
-          crossorigin: "anonymous",
-          rel: "stylesheet",
-          href: "https://s1.hdslb.com/bfs/static/jinkela/long/font/regular.css",
-        },
-      ],
-      // 小赖字体
-      [
-        "link",
-        {
-          crossorigin: "anonymous",
-          rel: "stylesheet",
-          href: "https://cdn.jsdelivr.net/npm/@fontsource/xiaolai-mono@5/index.css",
-        },
-      ],
-      // Lexend font
-      [
-        "link",
-        {
-          crossorigin: "anonymous",
-          rel: "stylesheet",
-          href: "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/index.css",
-        },
-      ],
-      [
-        "link",
-        {
-          crossorigin: "anonymous",
-          rel: "stylesheet",
-          href: "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/500.css",
-        },
-      ],
-      [
-        "link",
-        {
-          crossorigin: "anonymous",
-          rel: "stylesheet",
-          href: "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/600.css",
-        },
-      ],
-      [
-        "link",
-        {
-          crossorigin: "anonymous",
-          rel: "stylesheet",
-          href: "https://cdn.jsdelivr.net/npm/@fontsource/lexend@5/700.css",
-        },
-      ],
       // iconfont
       [
         "link",
@@ -129,17 +69,6 @@ export const themeConfig = {
           crossorigin: "anonymous",
           rel: "stylesheet",
           href: "https://cdn2.codesign.qq.com/icons/g5ZpEgx3z4VO6j2/latest/iconfont.css",
-        },
-      ],
-      // Embed code
-      ["link", { rel: "preconnect", href: "https://use.sevencdn.com" }],
-      ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
-      [
-        "link",
-        {
-          crossorigin: "anonymous",
-          href: "https://use.sevencdn.com/css2?family=Fira+Code:wght@300..700&display=swap",
-          rel: "stylesheet",
         },
       ],
       // 预载 DocSearch
@@ -345,15 +274,21 @@ export const themeConfig = {
       // 倒计时日期
       data: {
         name: "生日",
-        date: "2027-03-17",
+        // 无年份 = 每年循环，指向下一次生日
+        date: "03-17",
       },
     },
     timing: {
       enable: true,
-      name: "洛嗷呜", //要显示的名字
-      event: "活着", //事件名称
-      date: "2010-03-17", //出生日期
-  
+      items: [
+        {
+          icon: "💌",
+          name: "洛嗷呜",
+          event: "活着",
+          date: "2010-03-17",
+          includeStart: true,
+        },
+      ],
     },
     // 站点数据
     siteData: {
