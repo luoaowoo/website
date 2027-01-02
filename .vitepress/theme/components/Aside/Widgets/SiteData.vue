@@ -34,16 +34,33 @@
         </span>
         <span class="num" id="busuanzi_value_site_uv">0</span>
       </div>
+      <div class="data-item">
+        <span class="name">
+          <i class="iconfont icon-article"></i>
+          文章字数
+        </span>
+        <span class="num">{{ totalWordsText }}</span>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
 import { useData } from 'vitepress';
-import { onMounted } from 'vue';
+import { computed, onMounted } from 'vue';
 import { daysFromNow } from "@/utils/helper";
 
 const { theme } = useData();
+
+const totalWords = computed(() =>
+  (theme.value.postData || []).reduce((total, post) => total + (Number(post.words) || 0), 0),
+);
+
+const totalWordsText = computed(() =>
+  totalWords.value >= 10000
+    ? `${(totalWords.value / 10000).toFixed(1)} 万字`
+    : `${totalWords.value} 字`,
+);
 
 // 加载脚本函数
 const loadScript = (url, options = {}) => {

@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import fs from "fs-extra";
 import { toLocalDayTimestamp } from "./dateAnchor.mjs";
 import { normalizeList } from "./normalizeList.mjs";
+import { countWords } from "./wordCount.mjs";
 
 export { toLocalDayTimestamp };
 
@@ -78,7 +79,8 @@ export const getAllPosts = async () => {
           // 获取文件创建时间和最后修改时间
           const { birthtimeMs, mtimeMs } = stat;
           // 解析 front matter
-          const { data } = matter(content);
+          const { data, content: markdown } = matter(content);
+          const { words, minutes } = countWords(markdown);
           const { title, date, categories, description, tags, top, cover } = data;
           // 计算文章的过期天数
           const expired = Math.floor(
@@ -99,6 +101,8 @@ export const getAllPosts = async () => {
             regularPath: `/${item.replace(".md", ".html")}`,
             top,
             cover,
+            words,
+            minutes,
           };
         } catch (error) {
           console.error(`处理文章文件 '${item}' 时出错:`, error);
